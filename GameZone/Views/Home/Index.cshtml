@@ -1,0 +1,52 @@
+﻿<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+@model IEnumerable<Game>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning mt-5">
+        <h4 class="alert-heading">No Games!</h4>
+        <p class="mb-0">No Games Were Added Yet!</p>
+    </div>
+}
+else
+{
+    <div class="row mt-5">
+        @foreach (var game in Model)
+        {
+            <div class="col-lg-4 col-md-6">
+                <a class="card border-secondary mb-3 text-decoration-none rounded-3 overflow-hidden "
+                    asp-action="Details" asp-controller="Games"  asp-route-id="@game.Id" >
+
+                    <div class="card-body"
+                         style="background-image: url('@(FileSettings.imagesPath + "/" + game.Cover)');
+                                        background-size: cover;
+                                        background-position: center; height:400px">
+
+                        <div class="h-100 d-flex align-items-end">
+                            <span class="badge rounded-pill bg-secondary fs-3">
+                                @game.Category?.Name
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card-footer text-muted d-flex justify-content-between align-content-center">
+                        <h5>@game.Name</h5>
+                        <div>
+                            @foreach (var gd in game.Devices)
+                            {
+                                <i class="@gd.Device.Icon me-2 fs-4"></i>
+                            }
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+        }
+    </div>
+}

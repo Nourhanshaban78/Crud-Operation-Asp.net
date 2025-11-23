@@ -1,0 +1,76 @@
+﻿@model CreateGamesOfViewModels
+
+@{
+    ViewData["Title"] = "Add Game";
+}
+<h5> 
+
+    <i class="bi bi-cloud-plus"></i>
+Add a new game  </h5>
+
+<form asp-controller="Games" enctype="multipart/form-data"> 
+<div class="row">
+        <div class ="col-md-6">
+            <div>
+            <label asp-for="Name"  class="form-label mt-4"></label>
+            <input type="text" class="form-control" asp-for="Name"  placeholder="Name">
+                <span asp-validation-for="Name" class="text-danger">  </span>
+          </div>
+            <div>
+            <label asp-for="CategoryId"  class="form-label mt-4"></label>
+                   <select class="form-select" asp-for="CategoryId" asp-items="Model.Categories" 
+                   data-placeholder="Select a category"  data-minimum-results-for-search="Infinity">
+                    <option value=""></option>
+                  </select>
+            <span asp-validation-for="CategoryId"class="text-danger" >  </span>
+          </div>
+
+            <div>
+            <label asp-for="SelectedDevices" class="form-label mt-4"></label>
+                   <select class="form-select" asp-for="SelectedDevices" asp-items="Model.Devices"
+                        data-placeholder="Select a Devices" data-minimum-results-for-search="Infinity">
+                    <option> </option>
+                  </select>
+            <span asp-validation-for="SelectedDevices"class="text-danger" >  </span>
+          </div>
+           
+          <div>
+            <label asp-for="Description" class="form-label mt-4"></label>
+          <textarea asp-for="Description" class="form-control" placeholder="Descriptions" ></textarea>
+            <span asp-validation-for="Description"class="text-danger" >  </span>
+          </div>
+
+            <div>
+                <label asp-for="Cover" class="form-label mt-4"></label>
+                <input type="file" class="form-control" asp-for="Cover" 
+                data-rule-extension="@FileSettings.allowedExtentions.Replace(".",string.Empty)"
+                   data-msg-extension="Not allowed extensions" 
+                   data-rule-filesize="@FileSettings.MaxFileBytes"
+                   data-msg-filesize="Not Allowed File Size @FileSettings.MaxFileMegaByte MB"
+                   placeholder="Cover">
+                <small class="form-text text-muted"> Only @FileSettings.allowedExtentions files are allowed with max size @(FileSettings.MaxFileMegaByte) MB. </small>
+                <span asp-validation-for="Cover" class="text-danger d-block">  </span>
+
+            </div>
+
+
+
+
+        <button type="submit" class="btn btn-primary  mt-4">Save</button>
+        </div>
+    <div class="col-md-6 d-flex justify-content-center  pt-4  overflow-hidden"> 
+        
+    <img class="cover-preview d-none"  alt="Cover" />
+    </div>
+
+    </div>    
+
+</form>
+
+
+ @section scripts{
+
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/filesize.js" asp-append-version="true" ></script>
+    <script src="~/js/formfile.js" asp-append-version="true" ></script>
+ }
